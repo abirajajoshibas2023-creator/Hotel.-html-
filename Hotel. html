@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Management System</title>
+
+  <!-- ===== CSS ===== -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #2c3e50 //[Error] should be a comment? Actually CSS comment uses /* */
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 520px;
+      background: white;
+      margin: 30px auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #2c3e50;
+      color: white;
+      border: none;
+      padding: 10px;
+      margin-top: 15px;
+      width: 100%;
+      cursor: pointer;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #1a252f;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #eaf2f8;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Hotel Management System</h1>
+  </header>
+
+  <div class="container">
+    <label>Guest Name</label>
+    <input type="text" id="guestName" placeholder="Enter guest name">
+
+    <label>Room Type</label>
+    <select id="roomType">
+      <option>Single</option>
+      <option>Double</option>
+      <option>Deluxe</option>
+      <option>Suite</option>
+    </select>
+
+    <label>Check-in Date</label>
+    <input type="date" id="checkIn">
+
+    <label>Check-out Date</label>
+    <input type="date" id="checkOut">
+
+    <label>Number of Guests</label>
+    <input type="number" id="guests" min="1" value="1">
+
+    <button onclick="bookRoom()">Book Room</button>
+
+    <div id="output" class="result" style="display:none;"></div>
+  </div>
+
+  <!-- ===== JavaScript ===== -->
+  <script>
+    function bookRoom() {
+      const name = document.getElementById("guestName").value;
+      const room = document.getElementById("roomType").value;
+      const checkIn = document.getElementById("checkIn").value;
+      const checkOut = document.getElementById("checkOut").value;
+      const guests = document.getElementById("guests").value;
+
+      if (name === "" || checkIn === "" || checkOut === "") {
+        alert("Please fill all required fields.");
+        return;
+      }
+
+      const output = document.getElementById("output");
+      output.style.display = "block";
+      output.innerHTML = `
+        <h3>Booking Confirmation</h3>
+        <p><strong>Guest Name:</strong> ${name}</p>
+        <p><strong>Room Type:</strong> ${room}</p>
+        <p><strong>Check-in:</strong> ${checkIn}</p>
+        <p><strong>Check-out:</strong> ${checkOut}</p>
+        <p><strong>Guests:</strong> ${guests}</p>
+        <p><strong>Status:</strong> Room Booked Successfully</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
